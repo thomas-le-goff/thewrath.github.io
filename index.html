@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,117 +8,8 @@
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
         />
-        <style>
-            .timeline-container {
-                position: relative;
-                margin: 4rem 0;
-                padding: 0 2rem;
-            }
-
-            .timeline-line {
-                position: absolute;
-                top: 0;
-                left: 50%;
-                width: 4px;
-                height: 100%;
-                background: #b5e0d3;
-                transform: translateX(-50%);
-            }
-
-            .timeline-line::before,
-            .timeline-line::after {
-                content: "";
-                position: absolute;
-                width: 12px;
-                height: 12px;
-                background: #b5e0d3;
-                z-index: 1;
-                transform: translateX(-32%);
-            }
-
-            .timeline-line::before {
-                top: -0.1%;
-            }
-
-            .timeline-line::after {
-                top: 100%;
-            }
-
-            .timeline-item {
-                position: relative;
-                width: 50%;
-                padding: 2rem;
-            }
-
-            .timeline-item::before {
-                content: "";
-                position: absolute;
-                top: 2rem;
-                width: 20px;
-                height: 20px;
-                background: #b5e0d3;
-                border-radius: 50%;
-                z-index: 1;
-            }
-
-            .timeline-item-left {
-                left: 0;
-                text-align: right;
-            }
-
-            .timeline-item-left::before {
-                right: -10px;
-            }
-
-            .timeline-item-right {
-                left: 50%;
-                text-align: left;
-            }
-
-            .timeline-item-right::before {
-                left: -10px;
-            }
-
-            .footer-links {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-            }
-
-            .footer-links li {
-                content: "";
-                display: block;
-                margin-top: 0 !important;
-            }
-
-            .footer-links li + li::before {
-                content: "•";
-                margin: 0 0.5rem;
-            }
-
-            @media screen and (max-width: 768px) {
-                .timeline-item,
-                .timeline-item-left,
-                .timeline-item-right {
-                    width: 100%;
-                    text-align: left;
-                    left: 0 !important;
-                    padding-left: 4rem;
-                }
-
-                .timeline-item::before {
-                    left: -22px !important;
-                    right: auto;
-                }
-
-                .timeline-line {
-                    left: 20px;
-                }
-            }
-        </style>
+        <link rel="stylesheet" href="portfolio.css" />
+        <script src="project-demos.js" defer></script>
     </head>
 
     <body>
@@ -128,25 +19,26 @@
                     <img
                         id="avatar"
                         class="is-rounded"
-                        src="images/irl.jpeg"
+                        src="images/ivl.png"
                         alt="Thomas Le Goff"
                     />
                 </figure>
                 <h1 class="title mt-4">Thomas Le Goff</h1>
-                <p class="subtitle">
+                <p class="subtitle" id="profile-summary">
                     Software engineer | Game developer and runner on my free
                     time
                 </p>
                 <div class="buttons is-centered">
                     <a
                         href="https://github.com/thomas-le-goff"
-                        class="button is-dark avatar-modifier"
-                        data-avatar="images/ivl.png"
+                        class="button is-dark"
+                        data-profile="personal"
                         >GitHub</a
                     >
                     <a
                         href="https://www.linkedin.com/in/thomas-le-goff-372557235/"
                         class="button is-info"
+                        data-profile="professional"
                         >LinkedIn</a
                     >
                     <a
@@ -160,19 +52,24 @@
                         >CV/Resume</a
                     >
                 </div>
+                <button id="profile-toggle" class="button" type="button" role="switch"
+                    aria-checked="false" aria-controls="personal-timeline professional-timeline" hidden>
+                    Professional mode
+                </button>
+                <span id="profile-status" class="is-sr-only" role="status"></span>
             </div>
         </section>
 
-        <section class="section">
+        <section id="personal-timeline" class="section" aria-labelledby="personal-title">
             <div class="container">
-                <h2 class="title is-3 has-text-centered">
+                <h2 id="personal-title" class="title is-3 has-text-centered">
                     My personal projects
                 </h2>
                 <div class="timeline-container">
-                    <div class="timeline-line"></div>
+                    <div class="timeline-line" aria-hidden="true"></div>
                     <div class="timeline-item timeline-item-left">
                         <h3 class="title is-4">Easy pointer</h3>
-                        <p class="has-text-grey-light">2026 (WIP)</p>
+                        <p class="project-date">2026 (WIP)</p>
                         <p class="tags">
                             <span class="tag">Python</span>
                             <span class="tag">WASM</span>
@@ -180,9 +77,8 @@
                             <span class="tag">Docker</span>
                         </p>
                         <img
-                            class="box image mb-2 p-0"
-                            src="images/easy_pointer.gif"
-                            alt="Easy pointer"
+                            class="image mb-2"
+                            src="images/easy_pointer.png" data-animation="images/easy_pointer.gif" alt="Code editor beside the exercise grid" width="1280" height="720"
                         />
                         <p>
                             A web-based platform designed to help beginners (IT
@@ -192,6 +88,7 @@
                         </p>
                         <a
                             href="https://github.com/thomas-le-goff/easy-pointer"
+                            aria-label="Source for Easy pointer"
                             class="button is-link is-small mt-2"
                             >Source</a
                         >
@@ -199,32 +96,30 @@
 
                     <div class="timeline-item timeline-item-right">
                         <h3 class="title is-4">Tanki</h3>
-                        <p class="has-text-grey-light">2025</p>
+                        <p class="project-date">2025</p>
                         <p class="tags">
                             <span class="tag">KaplayJS</span>
                             <span class="tag">Solo</span>
                             <span class="tag">Multiplayer</span>
                         </p>
                         <img
-                            class="image box mb-2 p-0"
-                            src="images/tanki.png"
-                            alt="Tanki"
+                            class="image mb-2"
+                            src="images/tanki.png" alt="Two tanks facing each other on a checkerboard" width="653" height="462" loading="lazy"
                         />
                         <p>Tank battle game online.</p>
                     </div>
 
                     <div class="timeline-item timeline-item-left">
                         <h3 class="title is-4">Drifting trailer</h3>
-                        <p class="has-text-grey-light">2023</p>
+                        <p class="project-date">2023</p>
                         <p class="tags">
                             <span class="tag">Godot</span>
                             <span class="tag">Team</span>
                             <span class="tag">LD53</span>
                         </p>
                         <img
-                            class="box image mb-2 p-0"
-                            src="images/drifting_trailer.png"
-                            alt="Drifting trailer"
+                            class="image mb-2"
+                            src="images/drifting_trailer.png" alt="Overhead view of a vehicle drifting around a bend" width="1919" height="1005" loading="lazy"
                         />
                         <p>
                             Take 5 minutes of your time to discover the fun and
@@ -233,6 +128,7 @@
                         </p>
                         <a
                             href="https://martinboue.itch.io/drifting-trailer"
+                            aria-label="Play Drifting trailer"
                             class="button is-link is-small mt-2"
                             >Play</a
                         >
@@ -240,16 +136,15 @@
 
                     <div class="timeline-item timeline-item-right">
                         <h3 class="title is-4">Is this your Order?</h3>
-                        <p class="has-text-grey-light">2022</p>
+                        <p class="project-date">2022</p>
                         <p class="tags">
                             <span class="tag">JS</span>
                             <span class="tag">Team</span>
                             <span class="tag">LD51</span>
                         </p>
                         <img
-                            class="image box mb-2 p-0"
-                            src="images/is_this_your_order.png"
-                            alt="Is this your order?"
+                            class="image mb-2"
+                            src="images/is_this_your_order.png" alt="A town street with a restaurant and a delivery prompt" width="1920" height="929" loading="lazy"
                         />
                         <p>
                             You are a delivery man in a small town and
@@ -260,6 +155,7 @@
                         </p>
                         <a
                             href="https://martinboue.itch.io/is-this-your-order"
+                            aria-label="Play Is this your Order?"
                             class="button is-link is-small mt-2"
                             >Play</a
                         >
@@ -267,16 +163,15 @@
 
                     <div class="timeline-item timeline-item-left">
                         <h3 class="title is-4">Emergent Sea</h3>
-                        <p class="has-text-grey-light">2021</p>
+                        <p class="project-date">2021</p>
                         <p class="tags">
                             <span class="tag">LibGDX/Java</span>
                             <span class="tag">Team</span>
                             <span class="tag">Multiplayer</span>
                         </p>
                         <img
-                            class="box image mb-2 p-0"
-                            src="images/emergent_sea.png"
-                            alt="Emergent Sea"
+                            class="image mb-2"
+                            src="images/emergent_sea.png" alt="Victory screen over a hexagonal sea map" width="1920" height="1080" loading="lazy"
                         />
                         <p>
                             Emergent-Sea is a turn-based single-player and
@@ -287,6 +182,7 @@
                         </p>
                         <a
                             href="https://martinboue.itch.io/emergent-sea"
+                            aria-label="Play Emergent Sea"
                             class="button is-link is-small mt-2"
                             >Play</a
                         >
@@ -294,16 +190,15 @@
 
                     <div class="timeline-item timeline-item-right">
                         <h3 class="title is-4">Leaning plates</h3>
-                        <p class="has-text-grey-light">2020</p>
+                        <p class="project-date">2020</p>
                         <p class="tags">
                             <span class="tag">Lua</span>
                             <span class="tag">Solo</span>
                             <span class="tag">LD46</span>
                         </p>
                         <img
-                            class="image box mb-2 p-0"
-                            src="images/leaning_plates.png"
-                            alt="Leaning plates"
+                            class="image mb-2"
+                            src="images/leaning_plates.png" alt="A tall stack of plates next to a clock" width="860" height="735" loading="lazy"
                         />
                         <p>
                             For my first LD I am happy to present my arcade
@@ -316,10 +211,60 @@
                         </p>
                         <a
                             href="https://ldjam.com/events/ludum-dare/46/leaning-plates"
+                            aria-label="Play Leaning plates"
                             class="button is-link is-small mt-2"
                             >Play</a
                         >
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="professional-timeline" class="section" aria-labelledby="professional-title">
+            <div class="container">
+                <h2 id="professional-title" class="title is-3 has-text-centered">Experience &amp; education</h2>
+                <p id="experience-total" class="has-text-centered">About 7 years and 10 months of professional experience before my current role.</p>
+                <div class="timeline-container">
+                    <div class="timeline-line" aria-hidden="true"></div>
+                    <article class="timeline-item timeline-item-left">
+                        <h3 class="title is-4">Backend API Engineer</h3>
+                        <p class="project-date">Present</p>
+                        <img class="employer-logo" src="images/employers/marine-weather.svg" width="383" height="82" alt="" loading="lazy" />
+                        <p class="institution"><a href="https://www.marine-weather.com/">Marine Weather Intelligence</a></p>
+                    </article>
+                    <article class="timeline-item timeline-item-right">
+                        <h3 class="title is-4">Computer Science Teacher</h3>
+                        <p class="project-date">September 2025 – June 2026 · 10 months</p>
+                        <img class="employer-logo" src="images/employers/saint-joseph.png" width="259" height="200" alt="" loading="lazy" />
+                        <p class="institution"><a href="https://www.st-joseph-lorient.org/">Lycée Saint Joseph–La Salle</a> · Lorient</p>
+                        <p>Taught C, C++ and Python to BTS CIEL students, alongside networking, embedded systems and real-time development.</p>
+                    </article>
+                    <article class="timeline-item timeline-item-left">
+                        <h3 class="title is-4">Lead Developer</h3>
+                        <p class="project-date">2022 – 2025 · 3 years</p>
+                        <img class="employer-logo" src="images/employers/videor.png" width="300" height="98" alt="" loading="lazy" />
+                        <p class="institution"><a href="https://videor.software/">Videor Software</a> · Auray</p>
+                        <p>Led development of order management for a retail ERP, built its user management module and mentored the team through code reviews.</p>
+                    </article>
+                    <article class="timeline-item timeline-item-right">
+                        <h3 class="title is-4">Software Engineer</h3>
+                        <p class="project-date">2018 – 2022 · 4 years</p>
+                        <img class="employer-logo" src="images/employers/azimut.svg" width="359" height="89" alt="" loading="lazy" />
+                        <p class="institution"><a href="https://www.azimut.net/">Azimut</a> · Larmor-Plage</p>
+                        <p>Built offshore race registration and payment tools, designed a streaming and ticketing platform, and developed real-time sensor visualizations for maritime maintenance.</p>
+                    </article>
+                    <article class="timeline-item timeline-item-left">
+                        <h3 class="title is-4">Master’s Degree</h3>
+                        <p class="project-date">2018 – 2021</p>
+                        <p class="institution"><a href="https://www.enssat.fr/">ENSSAT</a>, <a href="https://www.univ-rennes.fr/">University of Rennes 1</a> · Lannion</p>
+                        <p>Multimedia computing and networks.</p>
+                    </article>
+                    <article class="timeline-item timeline-item-right">
+                        <h3 class="title is-4">Higher National Diploma</h3>
+                        <p class="project-date">2016 – 2018</p>
+                        <p class="institution"><a href="https://www.st-joseph-lorient.org/">Lycée Saint Joseph–La Salle</a> · Lorient</p>
+                        <p>Digital systems, specializing in computing and networks.</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -358,26 +303,4 @@
             </div>
         </footer>
     </body>
-
-    <script>
-        (() => {
-            const avatar = document.getElementById("avatar");
-            const initialSrc = avatar.src;
-            const avatarModifiers =
-                document.getElementsByClassName("avatar-modifier");
-
-            const onMouseEnter = function () {
-                avatar.src = this.dataset.avatar;
-            };
-
-            const onMouseExit = () => {
-                avatar.src = initialSrc;
-            };
-
-            for (const modifier of avatarModifiers) {
-                modifier.addEventListener("mouseenter", onMouseEnter, false);
-                modifier.addEventListener("mouseout", onMouseExit, false);
-            }
-        })();
-    </script>
 </html>
